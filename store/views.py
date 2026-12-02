@@ -26,3 +26,9 @@ def product_list(request, category_slug=None):
         "category": category,
         "q":q,
     })
+
+def product_detail(request,slug):
+    product = get_object_or_404(
+    Product.objects.select_related("category"), slug=slug, is_active=True
+    )
+    return render(request, "store/product_detail.html",{"product":product})
